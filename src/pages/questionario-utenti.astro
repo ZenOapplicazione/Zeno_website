@@ -160,6 +160,11 @@ Dati anonimi
 
   <main class="form-body">
     <form id="zenoForm" novalidate>
+      <!-- Campo trappola anti-bot: invisibile alle persone, i bot lo compilano -->
+      <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
+        <label for="hp_website">Non compilare questo campo</label>
+        <input type="text" id="hp_website" name="hp_website" tabindex="-1" autocomplete="off" />
+      </div>
 
       <!-- ── SEZIONE 1: Profilo ── -->
       <div class="form-section fade-up">
@@ -561,7 +566,7 @@ Dati anonimi
       const fields = [];
       const seen = new Set();
       for (const [key] of rawData.entries()) {
-        if (seen.has(key)) continue;
+        if (key === 'hp_website' || seen.has(key)) continue;
         seen.add(key);
         const values = rawData.getAll(key).filter(v => v.trim());
         if (values.length === 0) continue;
@@ -573,7 +578,7 @@ Dati anonimi
         const res = await fetch('/api/submit-form', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ type: 'utenti', fields }),
+          body: JSON.stringify({ type: 'utenti', fields, hp: rawData.get('hp_website') || '' }),
         });
 
         const emailVal = form.querySelector('[name="entry.EMAIL"]')?.value?.trim();
