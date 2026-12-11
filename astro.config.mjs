@@ -4,12 +4,14 @@ import tailwindcss from '@tailwindcss/vite'; // Plugin di Vite per Tailwind 4
 import icon from 'astro-icon'; // Integrazione di Astro
 
 import vercel from '@astrojs/vercel';
+import securityHeaders from './integrations/security-headers.mjs';
 
 // https://astro.build/config
 export default defineConfig({
   // Le integrazioni di Astro vanno qui
   integrations: [
-    icon()
+    icon(),
+    securityHeaders()
   ],
 
   vite: {
